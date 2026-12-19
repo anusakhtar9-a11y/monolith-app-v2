@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Monolith App v2</title>
+</head>
+<body>
+  <h2>Monolith Web App v2</h2>
+  <p id="status">Checking backend...</p>
+  <script>
+    fetch("/api/status")
+      .then(r => r.json())
+      .then(d => {
+        document.getElementById("status").textContent =
+          `Backend: ${d.backend} | Mode: ${d.mode} | DB: ${d.db_name}`;
+      })
+      .catch(() => {
+        document.getElementById("status").textContent = "Backend unreachable";
+      });
+  </script>
+</body>
+</html>
